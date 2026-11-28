@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Sombras sobre la Ciudad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="girar"><div class="icono">📱↻</div><p>Girá el celular para jugar en horizontal</p></div>
+
+  <div id="stage">
+    <!-- INICIO -->
+    <section id="inicio" class="pantalla">
+      <div class="inicio-caja">
+        <h1>Sombras sobre la Ciudad</h1>
+        <p class="sub">Un juego de roles ocultos. Encontrá al Demonio Mayor antes de que la ciudad caiga.</p>
+        <input id="nombre" maxlength="16" placeholder="Tu nombre" autocomplete="off">
+        <div class="fila">
+          <button id="btnCrear" class="btn grande">Crear sala</button>
+        </div>
+        <div class="fila">
+          <input id="codigo" maxlength="4" placeholder="CÓDIGO" autocomplete="off">
+          <button id="btnUnirse" class="btn grande sec">Unirse</button>
+        </div>
+      </div>
+      <div class="inicio-cartas" id="inicioCartas"></div>
+    </section>
+
+    <!-- LOBBY -->
+    <section id="lobby" class="pantalla">
+      <div class="lobby-izq">
+        <div class="fila entre"><h2>Sala</h2><button id="btnCopiar" class="btn sec chico">Copiar enlace</button></div>
+        <div id="lobbyCodigo" class="codigo-grande"></div>
+        <h3 id="lobbyCuenta"></h3>
+        <ul id="lobbyLista"></ul>
+        <div class="fila">
+          <button id="btnBot" class="btn sec">+ Agregar bot</button>
+          <button id="btnSalir" class="btn link">Salir</button>
+        </div>
+      </div>
+      <div class="lobby-der">
+        <div class="fila entre">
+          <h3>Personajes de la partida <span id="compCuenta" class="tag"></span></h3>
+          <span id="compModo" class="tag"></span>
+        </div>
+        <div class="medidor">
+          <div class="medidor-etq"><span class="malo">Demonios</span><span id="balanceTexto"></span><span class="bueno">Pueblo</span></div>
+          <div class="medidor-barra"><div class="zona-media"></div><div id="balanceMarca" class="marca"></div></div>
+        </div>
+        <div id="compGrid"></div>
+        <div id="compControles" class="fila">
+          <span class="tag">Al azar:</span>
+          <div class="segmentos" id="objetivos">
+            <button data-obj="demonios">A favor demonios</button>
+            <button data-obj="equilibrado">Equilibrado</button>
+            <button data-obj="pueblo">A favor pueblo</button>
+          </div>
+          <button id="btnSortear" class="btn sec chico">Sortear todo</button>
+          <button id="btnCompletar" class="btn sec chico">Completar lo que falta</button>
+          <button id="btnVaciar" class="btn link">Vaciar</button>
+        </div>
+        <div class="fila entre">
+          <p id="lobbyAyuda" class="ayuda"></p>
+          <button id="btnEmpezar" class="btn grande">Empezar partida</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- JUEGO -->
+    <section id="juego" class="pantalla">
+      <aside class="col-carta">
+        <div id="miCarta" class="carta" title="Tocá para ocultar o mostrar tu carta">
+          <div class="frente"><img id="miImg" alt=""><div class="carta-pie"><div id="miRol"></div><div id="miEquipo"></div></div></div>
+          <div class="dorso"><span>Tocá para ver tu carta</span></div>
+        </div>
+        <p id="miDesc" class="desc"></p>
+        <div id="misNotas" class="notas"></div>
+      </aside>
+
+      <main class="col-centro">
+        <header class="barra">
+          <div id="fase"></div>
+          <div id="reloj"></div>
+        </header>
+        <div id="mesa"></div>
+        <div id="panelAccion">
+          <p id="accionTexto"></p>
+          <div class="fila" id="accionBotones"></div>
+        </div>
+      </main>
+
+      <aside class="col-chat">
+        <div class="tabs" id="tabs"></div>
+        <div id="chatLista"></div>
+        <form id="chatForm"><input id="chatInput" maxlength="200" placeholder="Escribí..." autocomplete="off"><button class="btn">➤</button></form>
+      </aside>
+    </section>
+
+    <div id="anuncio" class="oculto"><div class="anuncio-caja"><div class="luna"></div><p id="anuncioTexto"></p></div></div>
+    <div id="fin" class="oculto">
+      <div class="fin-caja">
+        <h2 id="finTitulo"></h2>
+        <div id="finRoles"></div>
+        <div class="fila"><button id="btnRevancha" class="btn grande">Jugar otra vez</button><button id="btnFinSalir" class="btn sec">Salir</button></div>
+      </div>
+    </div>
+    <div id="toast" class="oculto"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
