@@ -250,7 +250,7 @@ function pintarJuego() {
   }
   if (g.yo?.destino && destinoVisto !== g.yo.destino.seq + ':' + g.yo.destino.rol) {
     destinoVisto = g.yo.destino.seq + ':' + g.yo.destino.rol;
-    if (g.phase === 'night' || g.yo.destino.corrompido) mostrarDestino(g.yo.destino);
+    if (g.phase === 'night') mostrarDestino(g.yo.destino);
   }
   if (g.amanecer && g.amanecer.seq !== ultimoAnuncio) {
     ultimoAnuncio = g.amanecer.seq;
@@ -728,7 +728,7 @@ function soltarFx() {
   if (!$('anuncio').classList.contains('oculto') || !fxPendientes.length) return;
   const lote = fxPendientes;
   fxPendientes = [];
-  lote.forEach(([t, id], i) => setTimeout(() => (t === 'detective' ? resultadoDetective(id) : t === 'vidente' ? resultadoVidente(id) : efecto(t, id)), 400 + i * 700));
+  lote.forEach(([t, id], i) => setTimeout(() => (t === 'detective' ? resultadoDetective(id) : t === 'vidente' ? resultadoVidente(id) : t === 'niebla' ? regresoNiebla(id) : efecto(t, id)), 400 + i * 700));
 }
 function efectosDeEstado(g) {
   const yo = g.yo;
@@ -741,6 +741,8 @@ function efectosDeEstado(g) {
     const rey = g.jugadores.find((p) => p.conocido === 'demonio_mayor' && p.alive);
     if (rey && una('penta')) encolarFx('pentagrama', rey.id);
   }
+  // Vuelve de la niebla con un solo demonio en pie: la prueba de la niebla, solo en su pantalla
+  if (yo.regreso?.ronda === g.round && g.phase !== 'night' && una('reg:' + yo.regreso.ronda)) encolarFx('niebla', yo.regreso);
   // Detective: el resultado de la lupa, en el momento en que compara
   const comp = yo.comparaciones?.at(-1);
   if (comp && comp.ronda === g.round && g.phase === 'night' && una('comp:' + comp.ronda)) encolarFx('detective', comp); // de noche, apenas compara
@@ -765,12 +767,36 @@ function mostrarDestino(d) {
   const r = estado.roles[d.rol];
   const caja = document.createElement('div');
   caja.id = 'destino';
-  caja.innerHTML = `<div class="destino-carta"><img src="${img(r.img)}"><div class="destino-pie"><div class="ev-nombre">${d.corrompido ? 'La niebla te corrompió' : 'Tu destino'}</div><div class="ev-rol">${esc(r.name)}</div>
-    <div class="ev-marca">${d.corrompido ? `Tu aliado es ${esc(d.aliado)}. Ganás con los demonios. Nadie más lo sabe.` : r.team === 'demonios' ? 'Ganás con los demonios. Nadie más lo sabe.' : 'Ganás con el pueblo. Nadie más lo sabe.'}</div></div></div><p class="an-tocar">Tocá para seguir</p>`;
+  caja.innerHTML = `<div class="destino-carta"><img src="${img(r.img)}"><div class="destino-pie"><div class="ev-nombre">Tu destino</div><div class="ev-rol">${esc(r.name)}</div>
+    <div class="ev-marca">${r.team === 'demonios' ? 'Ganás con los demonios. Nadie más lo sabe.' : 'Ganás con el pueblo. Nadie más lo sabe.'}</div></div></div><p class="an-tocar">Tocá para seguir</p>`;
   caja.onclick = () => caja.remove();
   document.body.appendChild(caja);
   const S = window.Sonido;
   if (S?.tiene('rol_' + d.rol)) S.tocar('rol_' + d.rol, 0.9, 1);
+}
+
+// La prueba de la niebla: dura y suena exactamente igual salga limpio o corrompido,
+// para que nadie pueda adivinar el resultado mirando de reojo otra pantalla.
+function regresoNiebla(r) {
+  const yo = estado.game.yo;
+  const f = estado.game.jugadores.find((p) => p.id === yo.id)?.genero === 'f';
+  const caja = document.createElement('div');
+  caja.id = 'destino';
+  caja.className = 'prueba-niebla';
+  const pie = r.corrompido
+    ? `<div class="ev-nombre">La niebla te corrompió</div><div class="ev-rol">${esc(yo.role.name)}</div><div class="ev-marca">Tu aliado es ${esc(r.aliado || '?')}. Ganás con los demonios. Nadie más lo sabe.</div>`
+    : `<div class="ev-nombre">Volviste siendo vos</div><div class="ev-rol">${esc(yo.role.name)}</div><div class="ev-marca">La niebla no pudo con vos. Nadie sabe qué viste ahí adentro.</div>`;
+  caja.innerHTML = `<p class="pn-titulo">Volvés de la niebla… ¿pero volvés entero${f ? 'a' : ''}?</p>` +
+    `<div class="destino-carta"><img src="${img(yo.role.img)}" alt=""><div class="pn-bruma"><i></i><i></i><i></i></div><div class="destino-pie">${pie}</div></div>` +
+    `<p class="an-tocar">Tocá para seguir</p>`;
+  let listo = false;
+  setTimeout(() => { listo = true; caja.classList.add('listo'); }, 5200);
+  caja.onclick = () => { if (listo) caja.remove(); };
+  document.body.appendChild(caja);
+  const S = window.Sonido;
+  S?.tocar('viento', 0, 0.7);
+  S?.tocar('latido', 1.2, 0.9);
+  S?.tocar('desaparecer', 3.6, 0.7);
 }
 
 function enviarAccion(datos) {

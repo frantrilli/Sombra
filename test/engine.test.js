@@ -467,5 +467,7 @@ test('Niebla: con un solo demonio, el que vuelve puede volver corrompido (una ve
     assert.equal(t.roleId === 'demonio_menor', espera);
     assert.equal(!!g.corrupcionTirada, espera); // si no salió, la niebla sigue tentando al próximo que vuelva
     if (espera) assert.equal(dem[0].conocidos[t.id], 'demonio_menor');
+    assert.equal(t.regreso?.ronda, 4); // vio la prueba de la niebla, salga como salga
+    assert.equal(t.regreso.corrompido, espera);
   }
 });

@@ -450,9 +450,13 @@ export function resolverNoche(g, rng = Math.random) {
     }
   }
   // si vuelven varios el mismo amanecer, la niebla elige al azar a cuál tienta (sin contar al Acólito, que ya es malo)
+  // Con un solo demonio en pie, todos los que vuelven pasan por la prueba de la niebla (la ven solo ellos),
+  // salgan limpios o corrompidos, y aunque la corrupción ya haya pasado: así no se filtra nada.
+  const prueba = vivos(g).filter(esDemonioReal).length === 1;
   const tentables = shuffle(vuelven.filter((t) => !esMalo(t)), rng);
   if (CONFIG.corrupcionHastaQueSalga) for (const t of tentables) corrupcion(g, t, rng); // de a uno: si uno se corrompe, el resto vuelve limpio
   else if (tentables.length) corrupcion(g, tentables[0], rng);
+  if (prueba) for (const t of vuelven) t.regreso = { ronda: g.round, corrompido: t.corrompido === g.round, aliado: t.corrompido === g.round ? t.aliadoNiebla : null };
   if (!eventos.some((e) => ['muerto', 'desaparecido', 'exorcizado'].includes(e.tipo))) {
     eventos.unshift({ tipo: salvados ? 'salvado' : 'tranquila', texto: salvados ? N.salvado(rng) : N.tranquila(rng) });
   } else if (salvados) eventos.push({ tipo: 'salvado', texto: N.salvado(rng) });
@@ -585,8 +589,7 @@ function corrupcion(g, t, rng) {
   if (rng() >= CONFIG.corrupcionNiebla) return;
   g.corrupcionTirada = true;
   const [aliado] = demonios;
-  t.roleId = 'demonio_menor'; t.rolFalso = null; t.corrompido = true;
-  t.destino = { seq: g.seq, rol: 'demonio_menor', corrompido: true, aliado: aliado.name };
+  t.roleId = 'demonio_menor'; t.rolFalso = null; t.corrompido = g.round; t.aliadoNiebla = aliado.name;
   t.conocidos[aliado.id] = aliado.roleId;
   aliado.conocidos[t.id] = 'demonio_menor';
   t.privado.push(`Pero algo volvió con vos. La niebla te corrompió: ahora sos un Demonio Menor. Tu aliado es ${aliado.name}. Ganás con los demonios.`);
@@ -654,6 +657,7 @@ export function vistaPara(g, id) {
       susurro: yo.susurro || null,
       comparaciones: yo.comparaciones || null, // Detective: el resultado de su lupa se anima al amanecer
       destino: yo.destino || null,
+      regreso: yo.regreso || null,
       paciente: g.pacientes?.[yo.id] || null,
       frasco: yo.frascoSalvo || null,
     },

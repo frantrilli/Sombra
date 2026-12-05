@@ -651,3 +651,23 @@ body.votacion #mesa { align-content: end; }
 @keyframes sepiaReloj { 0%, 8% { filter: none; } 62%, 96% { filter: sepia(1) saturate(.85) contrast(1.05) brightness(.92); } 100% { filter: none; } }
 .fx-reloj .reloj-destello { position: absolute; left: -640px; top: -360px; width: 1280px; height: 720px; background: radial-gradient(circle, rgba(255, 250, 225, .95), rgba(255, 235, 190, .4) 35%, transparent 70%); opacity: 0; animation: relojRayo .55s 4.62s ease-out forwards; }
 @keyframes relojRayo { 0% { opacity: 0; } 12% { opacity: 1; } 30% { opacity: .25; } 42% { opacity: .8; } 100% { opacity: 0; } }
+
+/* La prueba de la niebla: la carta aparece tapada por bruma que se arremolina y se disipa (siempre igual) */
+#destino.prueba-niebla .pn-titulo { margin: 0 0 18px; font-size: 26px; font-style: italic; color: #d9cfb8; text-align: center; animation: aparecer 1s both; }
+#destino.prueba-niebla .destino-carta { position: relative; animation: none; }
+#destino.prueba-niebla .destino-carta img { animation: pnRevela 4.2s ease-in both; }
+#destino.prueba-niebla .destino-pie { animation: pnPie .8s 4s both; }
+#destino.prueba-niebla { background: rgba(0, 0, 0, .985); }
+#destino.prueba-niebla .an-tocar { visibility: hidden; }
+#destino.prueba-niebla.listo .an-tocar { visibility: visible; }
+#destino.prueba-niebla .destino-carta img { height: min(230px, 36vh); }
+#destino.prueba-niebla .pn-titulo { font-size: min(26px, 4.5vh); margin-bottom: min(18px, 2vh); }
+.pn-bruma { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; animation: pnSeVa 1s 3.5s forwards; }
+.pn-bruma i { position: absolute; inset: -60%; background: radial-gradient(ellipse at 40% 45%, rgba(215, 222, 235, .7), rgba(180, 190, 210, .35) 35%, transparent 62%); animation: pnGira 4.5s ease-in-out infinite; }
+.pn-bruma i:nth-child(2) { background: radial-gradient(ellipse at 60% 55%, rgba(200, 208, 225, .55), transparent 58%); animation-duration: 3.4s; animation-direction: reverse; }
+.pn-bruma i:nth-child(3) { background: radial-gradient(ellipse at 50% 30%, rgba(235, 238, 245, .5), transparent 50%); animation-duration: 5.2s; }
+@keyframes pnGira { 0% { transform: rotate(0) translate(0, 0) scale(1); } 50% { transform: rotate(160deg) translate(6%, -4%) scale(1.15); } 100% { transform: rotate(360deg) translate(0, 0) scale(1); } }
+@keyframes pnSeVa { to { opacity: 0; } }
+@keyframes pnRevela { 0%, 70% { filter: blur(10px) brightness(.35) grayscale(1); } 100% { filter: none; } }
+@keyframes pnPie { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pn-bruma i { animation: none; } }
