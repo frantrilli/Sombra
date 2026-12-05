@@ -451,3 +451,21 @@ test('Niebla: el desaparecido ve cuántas noches le faltan para volver', () => {
   g.round = 4; g.phase = 'night';
   assert.equal(vistaPara(g, t.id).yo.vuelveEn, 1);
 });
+
+test('Niebla: con un solo demonio, el que vuelve puede volver corrompido (una vez)', () => {
+  const jugadores = Array.from({ length: 8 }, (_, i) => ({ id: 'p' + i, name: 'J' + i }));
+  for (const [tiro, espera] of [[0.1, true], [0.9, false]]) {
+    const g = crearPartida(jugadores);
+    const dem = g.players.filter((p) => p.roleId === 'demonio_mayor' || p.roleId === 'demonio_menor');
+    dem.slice(1).forEach((d) => { d.alive = false; });
+    const t = g.players.find((p) => p.alive && !dem.includes(p) && p.roleId !== 'acolito');
+    Object.assign(t, { alive: false, desaparecido: true, desaparecidoEn: 1 });
+    g.round = 4;
+    for (const p of vivos(g)) g.nightActions[p.id] = { type: 'none' };
+    resolverNoche(g, () => tiro);
+    assert.equal(t.alive, true);
+    assert.equal(t.roleId === 'demonio_menor', espera);
+    assert.equal(g.corrupcionTirada, true);
+    if (espera) assert.equal(dem[0].conocidos[t.id], 'demonio_menor');
+  }
+});

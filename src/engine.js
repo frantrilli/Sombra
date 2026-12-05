@@ -12,6 +12,7 @@ export const CONFIG = {
   cadaNochesSegundoAtaque: 3,      // GDD 9.2: noches 3, 6, 9...
   sucesorHeredaSegundoAtaque: false, // GDD 9.2: pendiente, desactivado
   victoriaPorParidad: true,
+  corrupcionNiebla: 0.5,           // con un solo demonio en pie, chance de que el próximo que vuelve de la niebla vuelva demonio (una vez por partida)
   cadaNochesMedium: 2,             // la Médium consulta a los muertos en las noches 2, 4, 6...       // GDD 9.7: decidido por simulación (ver plan): acorta el final sin mover el balance
 };
 
@@ -440,6 +441,7 @@ export function resolverNoche(g, rng = Math.random) {
       t.desaparecido = false; t.alive = true; t.desaparecidoEn = null;
       t.privado.push(`Noche ${g.round}: volviste de la niebla. No recordás nada de lo que te pasó.`);
       eventos.push({ tipo: 'regreso', id: t.id, texto: N.regreso(t, rng) });
+      corrupcion(g, t, rng);
     } else if (t.desaparecido && t.desaparecidoEn < g.round) {
       const faltan = nochesParaVolver(g, t);
       t.privado.push(`Noche ${g.round}: seguís perdid${t.genero === 'f' ? 'a' : 'o'} en la niebla. ${faltan === 1 ? 'Falta una sola noche para que vuelvas.' : `Faltan ${faltan} noches para que vuelvas.`}`);
@@ -565,6 +567,23 @@ export function resolverDisparo(g, rng = Math.random) {
   g.disparo = undefined;
   sucesion(g, rng);
   if (!verificarVictoria(g)) caeLaNoche(g);
+}
+
+// La niebla corrompe: si queda un solo demonio, el primero que vuelve puede volver siendo uno de ellos.
+// Se tira una sola vez por partida y nadie se entera, salvo el nuevo demonio y su aliado.
+function corrupcion(g, t, rng) {
+  if (!CONFIG.corrupcionNiebla || g.corrupcionTirada || esMalo(t)) return;
+  const demonios = vivos(g).filter(esDemonioReal);
+  if (demonios.length !== 1) return;
+  g.corrupcionTirada = true;
+  if (rng() >= CONFIG.corrupcionNiebla) return;
+  const [aliado] = demonios;
+  t.roleId = 'demonio_menor'; t.rolFalso = null; t.corrompido = true;
+  t.destino = { seq: g.seq, rol: 'demonio_menor', corrompido: true, aliado: aliado.name };
+  t.conocidos[aliado.id] = aliado.roleId;
+  aliado.conocidos[t.id] = 'demonio_menor';
+  t.privado.push(`Pero algo volvió con vos. La niebla te corrompió: ahora sos un Demonio Menor. Tu aliado es ${aliado.name}. Ganás con los demonios.`);
+  aliado.privado.push(`Noche ${g.round}: la niebla te devolvió un aliado. ${t.name} volvió corrompido: ahora es un Demonio Menor.`);
 }
 
 // Cuántos amaneceres faltan para que un desaparecido vuelva (de noche cuenta el amanecer de esta noche)

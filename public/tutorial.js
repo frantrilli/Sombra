@@ -61,6 +61,7 @@
         'A veces la víctima de los demonios <b>no muere: desaparece</b>. Nadie sabe qué personaje era.',
         'En la niebla <b>no habla, no vota ni usa su habilidad</b>, y nadie puede atacarlo.',
         '<b>Vuelve al amanecer, tres noches después</b>, sin recordar nada y con su mismo personaje.',
+        'Pero cuidado: <b>si queda un solo demonio</b>, el que vuelve puede volver <b>corrompido</b>, convertido en demonio. Pasa una sola vez y nadie lo sabe.',
         'Si la partida termina antes, <b>no vuelve</b>, pero gana o pierde con su bando.',
       ],
       escena: `<div class="tu-foto paneo" style="background-image:url(${T}cartel.jpg)"></div><div class="tu-niebla"></div>`,

@@ -250,7 +250,7 @@ function pintarJuego() {
   }
   if (g.yo?.destino && destinoVisto !== g.yo.destino.seq + ':' + g.yo.destino.rol) {
     destinoVisto = g.yo.destino.seq + ':' + g.yo.destino.rol;
-    if (g.phase === 'night') mostrarDestino(g.yo.destino);
+    if (g.phase === 'night' || g.yo.destino.corrompido) mostrarDestino(g.yo.destino);
   }
   if (g.amanecer && g.amanecer.seq !== ultimoAnuncio) {
     ultimoAnuncio = g.amanecer.seq;
@@ -765,8 +765,8 @@ function mostrarDestino(d) {
   const r = estado.roles[d.rol];
   const caja = document.createElement('div');
   caja.id = 'destino';
-  caja.innerHTML = `<div class="destino-carta"><img src="${img(r.img)}"><div class="destino-pie"><div class="ev-nombre">Tu destino</div><div class="ev-rol">${esc(r.name)}</div>
-    <div class="ev-marca">${r.team === 'demonios' ? 'Ganás con los demonios. Nadie más lo sabe.' : 'Ganás con el pueblo. Nadie más lo sabe.'}</div></div></div><p class="an-tocar">Tocá para seguir</p>`;
+  caja.innerHTML = `<div class="destino-carta"><img src="${img(r.img)}"><div class="destino-pie"><div class="ev-nombre">${d.corrompido ? 'La niebla te corrompió' : 'Tu destino'}</div><div class="ev-rol">${esc(r.name)}</div>
+    <div class="ev-marca">${d.corrompido ? `Tu aliado es ${esc(d.aliado)}. Ganás con los demonios. Nadie más lo sabe.` : r.team === 'demonios' ? 'Ganás con los demonios. Nadie más lo sabe.' : 'Ganás con el pueblo. Nadie más lo sabe.'}</div></div></div><p class="an-tocar">Tocá para seguir</p>`;
   caja.onclick = () => caja.remove();
   document.body.appendChild(caja);
   const S = window.Sonido;
