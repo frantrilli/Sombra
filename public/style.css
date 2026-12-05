@@ -60,6 +60,10 @@ input:focus { outline: 2px solid var(--oro); }
 .lobby-izq h2 { margin: 0; color: var(--tenue); font-size: 22px; }
 .lobby-izq h3 { margin: 4px 0 0; font-size: 20px; }
 .codigo-grande { font-size: 52px; letter-spacing: 8px; color: var(--oro); line-height: 1; }
+#lobbyCodigo { cursor: copy; }
+.compartir .codigo-ayuda { margin: 0 0 6px; font-size: 16px; color: var(--tenue); line-height: 1.25; }
+.compartir .fila { gap: 8px; align-items: stretch; }
+.compartir .btn.chico { flex: 1; padding: 6px 8px; font-size: 16px; }
 .ayuda { margin: 0; color: var(--tenue); font-size: 20px; }
 #lobbyLista { list-style: none; padding: 0; margin: 0; flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 5px; }
 #lobbyLista li { display: flex; align-items: center; justify-content: space-between; padding: 5px 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 6px; font-size: 19px; min-height: 38px; }

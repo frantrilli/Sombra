@@ -40,8 +40,12 @@
     <!-- LOBBY -->
     <section id="lobby" class="pantalla">
       <div class="lobby-izq">
-        <div class="fila entre"><h2>Sala</h2><button id="btnCopiar" class="btn sec chico">Copiar enlace</button></div>
-        <div id="lobbyCodigo" class="codigo-grande"></div>
+        <h2>Código de la sala</h2>
+        <div id="lobbyCodigo" class="codigo-grande" title="Tocá para copiar"></div>
+        <div id="lobbyCompartir" class="compartir">
+          <p class="codigo-ayuda">Pasales este código a tus amigos para que entren.</p>
+          <div class="fila"><button id="btnCopiarCodigo" class="btn sec chico">Copiar código</button><button id="btnCopiar" class="btn sec chico">Invitar</button></div>
+        </div>
         <h3 id="lobbyCuenta"></h3>
         <ul id="lobbyLista"></ul>
         <div class="fila">

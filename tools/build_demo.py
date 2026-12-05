@@ -70,7 +70,7 @@ h = h.replace('antes de que la ciudad caiga.</p>', 'antes de que la ciudad caiga
 h = h.replace('''        <div class="fila">
           <input id="codigo"''', '''        <div class="fila oculto">
           <input id="codigo"''')
-h = h.replace('<button id="btnCopiar" class="btn sec chico">', '<button id="btnCopiar" class="btn sec chico oculto">')
+h = h.replace('<div id="lobbyCompartir" class="compartir">', '<div id="lobbyCompartir" class="compartir oculto">')  # en la demo no hay a quién invitar
 h = h.replace('>Crear sala</button>', '>Jugar contra bots</button>')
 open(os.path.join(D, 'index.html'), 'w').write(h)
 print('demo lista')

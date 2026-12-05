@@ -78,9 +78,14 @@ $('btnUnirse').onclick = () => {
 // ---------- Lobby ----------
 $('btnBot').onclick = () => socket.emit('agregar_bot');
 $('btnEmpezar').onclick = () => socket.emit('empezar');
+// Compartir la sala: el código solo, o una invitación con el enlace directo (en el celular abre WhatsApp, etc.)
+const copiar = (texto, ok) => (navigator.clipboard ? navigator.clipboard.writeText(texto).then(() => toast(ok), () => toast(texto)) : toast(texto));
+$('btnCopiarCodigo').onclick = $('lobbyCodigo').onclick = () => copiar(estado.code, `Código ${estado.code} copiado.`);
 $('btnCopiar').onclick = () => {
   const url = `${location.origin}/?sala=${estado.code}`;
-  navigator.clipboard?.writeText(url).then(() => toast('Enlace copiado.'), () => toast(url));
+  const text = `Sumate a mi partida de Sombras sobre la Ciudad. Código de la sala: ${estado.code}`;
+  if (navigator.share) navigator.share({ title: 'Sombras sobre la Ciudad', text, url }).catch(() => {});
+  else copiar(`${text}\n${url}`, 'Invitación copiada: pegala en WhatsApp o donde quieras.');
 };
 const salir = () => { socket.emit('salir'); localStorage.removeItem('sala'); estado = null; history.replaceState(null, '', '/'); mostrar('inicio'); $('fin').classList.add('oculto'); };
 $('btnSalir').onclick = salir;
