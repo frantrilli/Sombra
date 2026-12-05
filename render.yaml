@@ -1,0 +1,13 @@
+# Configuración para publicar el juego en Render (https://render.com), plan gratis.
+# En Render: New > Blueprint, elegir este repositorio y aceptar.
+services:
+  - type: web
+    name: sombras-sobre-la-ciudad
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /salud
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

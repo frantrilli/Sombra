@@ -1,0 +1,5 @@
+node_modules/
+# Local secrets written by `elevenlabs onboard`
+/.env
+demo/
+*.log

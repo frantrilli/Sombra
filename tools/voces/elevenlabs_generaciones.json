@@ -1,0 +1,117 @@
+{
+ "flow_id": "qeZ6JnBDACzpGYZ4MJr4",
+ "nota": "Tomas generadas en ElevenLabs (eleven_v4), una por personaje. Se escuchan y descargan desde el flow de ElevenLabs de Fran.",
+ "rol_demonio_mayor": {
+  "gen": "GuAHJrlmXnmdjJJ6rBHq",
+  "voz": "Grav - Deep, Dark & Sinister"
+ },
+ "rol_demonio_menor": {
+  "gen": "EvEHL8vpeYAEVP2eFXTw",
+  "voz": "Silas - Weathered Villain"
+ },
+ "rol_habitante": {
+  "gen": "qo88r9puBQdsNDtq9sqv",
+  "voz": "Mechi"
+ },
+ "rol_acolito": {
+  "gen": "YHcsxLl6ERwX65tJsW7n",
+  "voz": "Lucas - Warm & Reflective"
+ },
+ "rol_vidente": {
+  "gen": "8hUxLPnYYlVFs4xa1avE",
+  "voz": "Lolita Carré"
+ },
+ "rol_sacerdotisa": {
+  "gen": "UMKOUI5gdKcsExP9Lux5",
+  "voz": "Natali"
+ },
+ "rol_exorcista": {
+  "gen": "85hoqaO5bRHmzhf77TmT",
+  "voz": "Andrés Mejía Ramos"
+ },
+ "rol_cazador": {
+  "gen": "vuAwVvyB2gi6WGEvEzQ1",
+  "voz": "Roberto - Natural y Grave"
+ },
+ "rol_viejo": {
+  "gen": "ZyLX1nXCYDGWZy5HdiMV",
+  "voz": "Alejandro - Old, Deep & Wise"
+ },
+ "rol_viajero": {
+  "gen": "tSFhSnKNowicUZ8W42AS",
+  "voz": "Pedro"
+ },
+ "rol_detective": {
+  "gen": "Ns0p06NmHwTVk1BZFzuC",
+  "voz": "Crispectiva"
+ },
+ "rol_medico": {
+  "gen": "KTgNYJPKu3bPCYrxi2Na",
+  "voz": "Cristian"
+ },
+ "rol_sepulturero": {
+  "gen": "9fd3Q19IpYfeVwFxQ2rI",
+  "voz": "Andy - Deep Storyteller"
+ },
+ "susurro_malo": {
+  "gen": "JKmELQvJbvggW8oo4Cfr",
+  "voz": "Noemí (susurro)"
+ },
+ "susurro_bueno": {
+  "gen": "rVjJJT2XuOLifhHqUS1o",
+  "voz": "Noemí (susurro)"
+ },
+ "susurro_traidor": {
+  "gen": "4PvOag8nBxfuxaEei9lK",
+  "voz": "Noemí (susurro)"
+ },
+ "rol_exorcista_anciano": {
+  "gen": [
+   "SmFMxPm6YFvBuRRXtUlN",
+   "qmLYc0ByCdIzIUuzj5vu"
+  ],
+  "voz": "Elder - Firm, Deep, Authority"
+ },
+ "rol_sepulturero_anciano": {
+  "gen": [
+   "xQRI4nRnzaUZf2XUFRDg",
+   "e6LUW2LOey5XirsYyGkB"
+  ],
+  "voz": "Santiago - Gravelly and commanding"
+ },
+ "susurro_malo_hombre": {
+  "gen": [
+   "EgKMrZfp7veeaOejJqZq",
+   "V8qiMnkHZ598CBk1LPJv"
+  ],
+  "voz": "Juan - Whispering"
+ },
+ "susurro_bueno_hombre": {
+  "gen": [
+   "xvAq6Wn2ft3ut4SHKSct",
+   "b6aCqGReZlJeRkENMwnp"
+  ],
+  "voz": "Juan - Whispering"
+ },
+ "susurro_traidor_hombre": {
+  "gen": [
+   "TMe4a4MmnUNL8CwIIkWY",
+   "v0VsWDziU1V0RBOcQOau"
+  ],
+  "voz": "Juan - Whispering"
+ },
+ "fondo_murmullo_muertos": {
+  "gen": [
+   "xMrfPx1SaRvko5riUb9t",
+   "aFvgu1b86sCjJboT11ar"
+  ],
+  "tipo": "sfx 25 s"
+ },
+ "fondo_lamentos": {
+  "gen": [
+   "4BPJ7vVE5WBmclQwcXqv",
+   "mHt5EFtNyuwXJnsyOyDX"
+  ],
+  "tipo": "sfx 15 y 20 s"
+ }
+}
