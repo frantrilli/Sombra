@@ -5,6 +5,7 @@ services:
     name: sombras-sobre-la-ciudad
     runtime: node
     plan: free
+    region: virginia
     buildCommand: npm ci --omit=dev
     startCommand: node server.js
     healthCheckPath: /salud
