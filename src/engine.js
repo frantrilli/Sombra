@@ -12,7 +12,8 @@ export const CONFIG = {
   cadaNochesSegundoAtaque: 3,      // GDD 9.2: noches 3, 6, 9...
   sucesorHeredaSegundoAtaque: false, // GDD 9.2: pendiente, desactivado
   victoriaPorParidad: true,
-  corrupcionNiebla: 0.5,           // con un solo demonio en pie, chance de que el próximo que vuelve de la niebla vuelva demonio (una vez por partida)
+  corrupcionNiebla: 0.5,
+  corrupcionHastaQueSalga: true,   // true: se tira con cada uno que vuelve hasta que alguno se corrompa           // con un solo demonio en pie, chance de que el próximo que vuelve de la niebla vuelva demonio (una vez por partida)
   cadaNochesMedium: 2,             // la Médium consulta a los muertos en las noches 2, 4, 6...       // GDD 9.7: decidido por simulación (ver plan): acorta el final sin mover el balance
 };
 
@@ -436,17 +437,22 @@ export function resolverNoche(g, rng = Math.random) {
   // 5. Sucesión del Rey
   sucesion(g, rng);
   // 6. Regreso de desaparecidos
+  const vuelven = [];
   for (const t of g.players) {
     if (t.desaparecido && g.round - t.desaparecidoEn >= CONFIG.nochesParaRegresar) {
       t.desaparecido = false; t.alive = true; t.desaparecidoEn = null;
       t.privado.push(`Noche ${g.round}: volviste de la niebla. No recordás nada de lo que te pasó.`);
       eventos.push({ tipo: 'regreso', id: t.id, texto: N.regreso(t, rng) });
-      corrupcion(g, t, rng);
+      vuelven.push(t);
     } else if (t.desaparecido && t.desaparecidoEn < g.round) {
       const faltan = nochesParaVolver(g, t);
       t.privado.push(`Noche ${g.round}: seguís perdid${t.genero === 'f' ? 'a' : 'o'} en la niebla. ${faltan === 1 ? 'Falta una sola noche para que vuelvas.' : `Faltan ${faltan} noches para que vuelvas.`}`);
     }
   }
+  // si vuelven varios el mismo amanecer, la niebla elige al azar a cuál tienta (sin contar al Acólito, que ya es malo)
+  const tentables = shuffle(vuelven.filter((t) => !esMalo(t)), rng);
+  if (CONFIG.corrupcionHastaQueSalga) for (const t of tentables) corrupcion(g, t, rng); // de a uno: si uno se corrompe, el resto vuelve limpio
+  else if (tentables.length) corrupcion(g, tentables[0], rng);
   if (!eventos.some((e) => ['muerto', 'desaparecido', 'exorcizado'].includes(e.tipo))) {
     eventos.unshift({ tipo: salvados ? 'salvado' : 'tranquila', texto: salvados ? N.salvado(rng) : N.tranquila(rng) });
   } else if (salvados) eventos.push({ tipo: 'salvado', texto: N.salvado(rng) });
@@ -575,8 +581,9 @@ function corrupcion(g, t, rng) {
   if (!CONFIG.corrupcionNiebla || g.corrupcionTirada || esMalo(t)) return;
   const demonios = vivos(g).filter(esDemonioReal);
   if (demonios.length !== 1) return;
-  g.corrupcionTirada = true;
+  if (!CONFIG.corrupcionHastaQueSalga) g.corrupcionTirada = true;
   if (rng() >= CONFIG.corrupcionNiebla) return;
+  g.corrupcionTirada = true;
   const [aliado] = demonios;
   t.roleId = 'demonio_menor'; t.rolFalso = null; t.corrompido = true;
   t.destino = { seq: g.seq, rol: 'demonio_menor', corrompido: true, aliado: aliado.name };

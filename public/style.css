@@ -294,6 +294,7 @@ body.votacion #mesa { align-content: end; }
 .tu-claro { margin: 6px 0 0; padding-left: 26px; font-size: 25px; line-height: 1.35; display: flex; flex-direction: column; gap: 10px; }
 .tu-claro li::marker { color: var(--oro); }
 .tu-claro.denso { font-size: 23px; line-height: 1.28; gap: 6px; }
+.tu-claro.muy-denso { font-size: 21px; line-height: 1.24; gap: 5px; }
 .tu-claro .bueno { color: #9fd39f; } .tu-claro .malo { color: #ff8a8a; }
 .tu-botones { margin-top: auto; display: flex; gap: 14px; justify-content: flex-end; }
 .tu-botones .btn.grande { min-width: 230px; }
