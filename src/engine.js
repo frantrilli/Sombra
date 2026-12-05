@@ -440,6 +440,9 @@ export function resolverNoche(g, rng = Math.random) {
       t.desaparecido = false; t.alive = true; t.desaparecidoEn = null;
       t.privado.push(`Noche ${g.round}: volviste de la niebla. No recordás nada de lo que te pasó.`);
       eventos.push({ tipo: 'regreso', id: t.id, texto: N.regreso(t, rng) });
+    } else if (t.desaparecido && t.desaparecidoEn < g.round) {
+      const faltan = nochesParaVolver(g, t);
+      t.privado.push(`Noche ${g.round}: seguís perdid${t.genero === 'f' ? 'a' : 'o'} en la niebla. ${faltan === 1 ? 'Falta una sola noche para que vuelvas.' : `Faltan ${faltan} noches para que vuelvas.`}`);
     }
   }
   if (!eventos.some((e) => ['muerto', 'desaparecido', 'exorcizado'].includes(e.tipo))) {
@@ -564,6 +567,9 @@ export function resolverDisparo(g, rng = Math.random) {
   if (!verificarVictoria(g)) caeLaNoche(g);
 }
 
+// Cuántos amaneceres faltan para que un desaparecido vuelva (de noche cuenta el amanecer de esta noche)
+export const nochesParaVolver = (g, t) => t.desaparecidoEn + CONFIG.nochesParaRegresar - g.round + (g.phase === 'night' ? 1 : 0);
+
 export function verificarVictoria(g) {
   const v = vivos(g);
   const demonios = v.filter(esDemonioReal).length;
@@ -611,7 +617,7 @@ export function vistaPara(g, id) {
     publico: g.publico.slice(-30),
     cazadorPendiente: g.cazadorPendiente,
     yo: yo && {
-      id: yo.id, alive: yo.alive, roleId: miRol, desaparecido: yo.desaparecido,
+      id: yo.id, alive: yo.alive, roleId: miRol, desaparecido: yo.desaparecido, vuelveEn: yo.desaparecido ? nochesParaVolver(g, yo) : null,
       esRey: yo.id === g.reyId && yo.roleId !== 'demonio_mayor',
       role: { ...ROLES[miRol], img: imagenDe(g, miRol) },
       creia: miRol === 'loco' ? yo.rolFalso : null,

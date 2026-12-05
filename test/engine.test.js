@@ -435,3 +435,19 @@ test('Repetir partida: nadie repite su personaje si se puede', () => {
     assert.deepEqual([...b.composicion].sort(), [...a.composicion].sort());
   }
 });
+
+test('Niebla: el desaparecido ve cuántas noches le faltan para volver', () => {
+  const jugadores = Array.from({ length: 8 }, (_, i) => ({ id: 'p' + i, name: 'J' + i }));
+  const g = crearPartida(jugadores);
+  const t = g.players.find((p) => p.roleId !== 'demonio_mayor' && p.roleId !== 'demonio_menor');
+  // desaparece en la noche 1: a la mañana le faltan 3 noches, la noche 4 es la última
+  Object.assign(t, { alive: false, desaparecido: true, desaparecidoEn: 1 });
+  g.phase = 'day';
+  assert.equal(vistaPara(g, t.id).yo.vuelveEn, 3);
+  g.round = 2; g.phase = 'night';
+  assert.equal(vistaPara(g, t.id).yo.vuelveEn, 3);
+  g.phase = 'day';
+  assert.equal(vistaPara(g, t.id).yo.vuelveEn, 2);
+  g.round = 4; g.phase = 'night';
+  assert.equal(vistaPara(g, t.id).yo.vuelveEn, 1);
+});

@@ -165,7 +165,7 @@ function pintarJuego() {
   $('miEquipo').textContent = yo.role.team === 'demonios' ? 'Bando: Demonios' : yo.role.team === 'misterio' ? 'Bando: lo decide tu carta' : 'Bando: Pueblo';
   $('miEquipo').className = 'equipo-' + yo.role.team;
   if (yo.esRey) $('miEquipo').textContent += ' · Ahora sos el Demonio Rey';
-  $('miDesc').textContent = yo.alive ? yo.role.desc : yo.desaparecido ? 'Estás desaparecid' + (g.jugadores.find((x) => x.id === yo.id)?.genero === 'f' ? 'a' : 'o') + '. Quizás vuelvas de la niebla en unas noches.' : 'Estás muerto/a. Podés seguir mirando y hablar con los otros muertos.';
+  $('miDesc').textContent = yo.alive ? yo.role.desc : yo.desaparecido ? 'Estás desaparecid' + (g.jugadores.find((x) => x.id === yo.id)?.genero === 'f' ? 'a' : 'o') + '. ' + cuandoVuelvo(yo, g) : 'Estás muerto/a. Podés seguir mirando y hablar con los otros muertos.';
   const enJuego = (yo.composicion || estado.composicion.lista).map((r) => estado.roles[r].name);
   $('misNotas').innerHTML = yo.privado.map((t) => `<p>• ${esc(t)}</p>`).join('') +
     `<p style="color:var(--tenue)">En esta partida: ${esc(enJuego.join(', '))}.</p>`;
@@ -284,7 +284,7 @@ function pintarAccion() {
       b.disabled = !seleccion;
       boton('No disparar', () => enviarAccion({ skip: true }), 'sec');
     }
-  } else if (!yo.alive) t = yo.desaparecido ? 'Te perdiste en la niebla. Si sobrevivís unas noches, vas a volver.' : 'Estás fuera de la partida. Mirá cómo sigue y charlá con los muertos.';
+  } else if (!yo.alive) t = yo.desaparecido ? 'Te perdiste en la niebla. ' + cuandoVuelvo(yo, g) : 'Estás fuera de la partida. Mirá cómo sigue y charlá con los muertos.';
   else if (g.phase === 'night') {
     const a = g.accion;
     const ds = g.marcasDemonios;
@@ -565,6 +565,14 @@ function efecto(tipo, targetId) {
 // Viajero del Tiempo: aparece su reloj, las agujas giran hacia atrás cada vez más rápido
 // y el reloj se desarma pieza por pieza mientras el tiempo retrocede.
 const PIEZAS_RELOJ = [[1, 0, -462, 373, 291], [2, -148, -348, 39, 37], [3, 150, -348, 40, 37], [4, 0, -278, 344, 91], [5, 254, -286, 27, 63], [6, -254, -285, 27, 62], [7, -259, 12, 138, 569], [8, 262, 12, 139, 569], [9, -2, 2, 501, 506], [10, 0, 0, 422, 426], [11, 324, -168, 54, 37], [12, -324, -165, 55, 38], [13, -374, 10, 97, 247], [14, 410, 9, 158, 218], [15, 544, 4, 73, 142], [16, -512, 12, 58, 76], [17, -448, 10, 15, 61], [18, -327, 190, 58, 37], [19, 326, 191, 56, 38], [20, 0, 284, 347, 95], [21, -258, 290, 27, 68], [22, 256, 290, 27, 67], [23, 0, 498, 382, 345]]; // [n, x e y del centro respecto de la esfera, ancho, alto] en el dibujo original
+// La cuenta regresiva de la niebla, para el que está desaparecido
+function cuandoVuelvo(yo, g) {
+  const n = yo.vuelveEn;
+  if (n == null) return 'Vas a volver en unas noches.';
+  if (n <= 1) return g.phase === 'night' ? 'Esta es tu última noche en la niebla: volvés al amanecer.' : 'Te falta una sola noche: volvés con el próximo amanecer.';
+  return `Faltan ${n} noches para que vuelvas.`;
+}
+
 function relojViajero() {
   const capa = document.createElement('div');
   capa.className = 'fx-reloj';
